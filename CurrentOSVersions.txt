@@ -1,0 +1,42 @@
+# NDYNAMICS - Windows releases and End-of-Service dates (DSC OS Version Check)
+# ---------------------------------------------------------------------------
+# Format:  Name | Build | Release | Supported | Track | EOS
+#   - One entry per line, fields separated by the pipe ( | ) character.
+#   - Name is matched against the OS caption (Win32_OperatingSystem Caption,
+#     e.g. "Microsoft Windows 11 Pro" matches "Windows 11"). When two names
+#     match (Server 2008 / Server 2008 R2) the longest one wins.
+#   - Build is the OS build number (e.g. 26200). A machine is judged by the
+#     row for its own build; a build newer than every row counts as current.
+#   - Release is a label only (e.g. 25H2).
+#   - Supported: true or false. false = unsupported even before EOS.
+#   - Track: GA or NewHW. The newest GA build of a Name is the build machines
+#     should be on; older GA builds are "outdated" until their EOS.
+#     NewHW = new devices only (Windows 11 26H1): accepted, never the target.
+#   - EOS: End-of-Service date, yyyy-MM-dd (Home/Pro dates for clients).
+#   - Blank lines and lines beginning with # are ignored. If any other line
+#     does not parse, the whole download is rejected and the cache is kept.
+# Sources: learn.microsoft.com release health and lifecycle pages.
+# ---------------------------------------------------------------------------
+
+# --- Client ---
+Windows 7|7601|SP1|false|GA|2020-01-14
+Windows 8.1|9600|8.1|false|GA|2023-01-10
+Windows 10|19044|21H2|false|GA|2023-06-13
+Windows 10|19045|22H2|true|GA|2025-10-14
+Windows 11|22000|21H2|false|GA|2023-10-10
+Windows 11|22621|22H2|false|GA|2024-10-08
+Windows 11|22631|23H2|false|GA|2025-11-11
+Windows 11|26100|24H2|true|GA|2026-10-13
+Windows 11|26200|25H2|true|GA|2027-10-12
+Windows 11|26300|26H2|true|GA|2028-10-10
+Windows 11|28000|26H1|true|NewHW|2028-03-14
+
+# --- Server ---
+Windows Server 2008|6003|2008 SP2|false|GA|2020-01-14
+Windows Server 2008 R2|7601|2008 R2 SP1|false|GA|2020-01-14
+Windows Server 2012|9200|2012|false|GA|2023-10-10
+Windows Server 2012 R2|9600|2012 R2|false|GA|2023-10-10
+Windows Server 2016|14393|1607|true|GA|2027-01-12
+Windows Server 2019|17763|1809|true|GA|2029-01-09
+Windows Server 2022|20348|21H2|true|GA|2031-10-14
+Windows Server 2025|26100|24H2|true|GA|2034-11-14
