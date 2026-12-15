@@ -181,7 +181,6 @@ Dell Data Vault
 Dell Digital Delivery
 Dell Precision Optimizer
 Dell Protected Workspace
-Dell SupportAssist Remediation
 Dell System E-Support
 HP Support Assistant
 Shop for HP Supplies
